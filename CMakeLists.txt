@@ -28,7 +28,7 @@ if(BUILD_WAYLAND)
   set(GEN ${CMAKE_BINARY_DIR}/gen)
   file(MAKE_DIRECTORY ${GEN})
   set(GEN_SRCS)
-  foreach(p input-method-unstable-v2 virtual-keyboard-unstable-v1 wlr-layer-shell-unstable-v1 xdg-shell)
+  foreach(p input-method-unstable-v1 input-method-unstable-v2 xdg-output-unstable-v1 virtual-keyboard-unstable-v1 wlr-layer-shell-unstable-v1 xdg-shell)
     add_custom_command(OUTPUT ${GEN}/${p}-client-protocol.h ${GEN}/${p}-protocol.c
       COMMAND ${WAYLAND_SCANNER} client-header ${CMAKE_SOURCE_DIR}/protocols/${p}.xml ${GEN}/${p}-client-protocol.h
       COMMAND sed -i "s/namespace/name_space/g" ${GEN}/${p}-client-protocol.h
@@ -38,7 +38,7 @@ if(BUILD_WAYLAND)
   endforeach()
 
   add_executable(tuxosk src/main.cpp ${GEN_SRCS})
-  set_source_files_properties(${GEN}/input-method-unstable-v2-protocol.c ${GEN}/virtual-keyboard-unstable-v1-protocol.c
+  set_source_files_properties(${GEN}/input-method-unstable-v1-protocol.c ${GEN}/xdg-output-unstable-v1-protocol.c ${GEN}/input-method-unstable-v2-protocol.c ${GEN}/virtual-keyboard-unstable-v1-protocol.c
     ${GEN}/wlr-layer-shell-unstable-v1-protocol.c ${GEN}/xdg-shell-protocol.c PROPERTIES LANGUAGE C)
   set_target_properties(tuxosk PROPERTIES LINKER_LANGUAGE CXX)
   target_include_directories(tuxosk PRIVATE ${GEN} ${WAYLAND_DEPS_INCLUDE_DIRS})
@@ -55,7 +55,7 @@ target_link_libraries(osk-snapshot oskcore)
 
 install(FILES data/en.txt data/blocklist.txt DESTINATION share/tuxosk)
 install(PROGRAMS scripts/osk-select DESTINATION bin)
-install(FILES data/osk-select.desktop DESTINATION share/applications)
+install(FILES data/osk-select.desktop data/tuxosk.desktop DESTINATION share/applications)
 
 enable_testing()
 add_test(NAME core COMMAND osk-test ${CMAKE_SOURCE_DIR}/data/en.txt)

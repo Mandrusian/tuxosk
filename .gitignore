@@ -1,3 +1,4 @@
 build/
 *.png.tmp
 .DS_Store
+build-phone/
