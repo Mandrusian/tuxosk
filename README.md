@@ -2,7 +2,7 @@
 
 # TuxOSK
 
-A fast on-screen keyboard for Wayland phones (phosh / phoc, postmarketOS). Gboard-style: swipe typing, number row, suggestions, autocorrect. Replaces the stock phosh keyboard.
+A fast on-screen keyboard for Wayland phones (phosh / phoc and KWin, postmarketOS). Gboard-style: swipe typing, number row, suggestions, autocorrect. Replaces the stock phosh keyboard.
 
 ![letters](docs/letters.png) ![swipe](docs/swipe.png) ![terminal](docs/terminal.png)
 
@@ -29,6 +29,13 @@ To build and run only the portable core library and unit/snapshot tests on syste
     osk-select tux        # phosh starts TuxOSK
     osk-select stevia     # back to the stock keyboard
     osk-select status
+
+## Use with KWin
+KWin hands input-method-v1 and input-panel-v1 only to the keyboard it starts itself, so point it at the desktop file and TuxOSK picks the v1 backend on its own:
+
+    kwriteconfig6 --notify --file kwinrc --group Wayland --key InputMethod /usr/share/applications/tuxosk.desktop
+
+On KWin, text goes through the input method context and Enter, arrows and the terminal keys go as keysyms. Those keys work in terminals, but GTK text views currently ignore keys KWin injects this way, so Enter does nothing in GNOME Text Editor. KWin also scales the panel when the output scale is fractional, so it looks slightly soft at 2.7.
 
 ## Settings
 Hold space, tap "Keyboard settings". Stored in `~/.config/tuxosk/config`. Custom filters: one word per line in `~/.config/tuxosk/filters/<name>.txt`. Extra languages: `<code>.txt` (word count lines) in `~/.local/share/tuxosk/`.
